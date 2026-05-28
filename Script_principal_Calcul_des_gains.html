@@ -1,0 +1,381 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>Script_principal_Calcul_des_gains</title>
+<meta name="generator" content="MATLAB 25.2">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2026-05-28">
+<meta name="DC.source" content="Script_principal_Calcul_des_gains.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h1></h1>
+<!--introduction-->
+<p>DEVOIR 1A - R&eacute;gulation Industrielle &amp; Controle Avanc&eacute;</p>
+<p>UM6P - M1 TIUF 2025/2026</p>
+<p>Script 1 : Calcul des gains</p>
+<p>
+<b>Pr&eacute;par&eacute; par : Youness Tebbaq &amp; KHZAMI Mohammed Reda</b>
+</p>
+<!--/introduction-->
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#2">--- D&eacute;finition du syst&eacute;me ---</a>
+</li>
+<li>
+<a href="#3">--- Controlabilit&eacute; et Observabilit&eacute; ---</a>
+</li>
+<li>
+<a href="#4">--- Param&eacute;tres de conception ---</a>
+</li>
+<li>
+<a href="#5">--- Poles d&eacute;sir&eacute;es (BF) ---</a>
+</li>
+<li>
+<a href="#6">--- Retour d'&eacute;tat par Ackermann ---</a>
+</li>
+<li>
+<a href="#7">--- Gain de mise &agrave; l'&eacute;chelle E ---</a>
+</li>
+<li>
+<a href="#8">--- Observateur complet ---</a>
+</li>
+<li>
+<a href="#9">--- Observateur d'ordre r&eacute;duit ---</a>
+</li>
+<li>
+<a href="#10">--- Controle int&eacute;gral (syst&eacute;me augment&eacute; ) ---</a>
+</li>
+<li>
+<a href="#11">--- Commande optimale LQR ---</a>
+</li>
+</ul>
+</div>
+<pre class="codeinput"> clear; clc; close <span class="string">all</span>;
+</pre>
+<h2 id="2">--- D&eacute;finition du syst&eacute;me ---</h2>
+<pre class="codeinput"> A = [0 1 0;
+ 0 -1 1;
+ 0 0 -5];
+ B = [0; 0; 240];
+ C = [1 0 0];
+ D = 0;
+
+ n = size(A,1);
+ sys_OL = ss(A, B, C, D);
+ fprintf(<span class="string">'=== Syst&eacute;me en boucle ouverte ===\n'</span>);
+ fprintf(<span class="string">'P les BO : '</span>); disp(eig(A).');
+</pre>
+<pre class="codeoutput">=== Syst&eacute;me en boucle ouverte ===
+P les BO :      0    -1    -5
+
+</pre>
+<h2 id="3">--- Controlabilit&eacute; et Observabilit&eacute; ---</h2>
+<pre class="codeinput"> Mc = ctrb(A, B);
+ Mo = obsv(A, C);
+ fprintf(<span class="string">'Rang Mc = %d (controlable: %s)\n'</span>, rank(Mc), mat2str(rank(Mc)==n));
+ fprintf(<span class="string">'Rang Mo = %d (observable: %s)\n'</span>, rank(Mo), mat2str(rank(Mo)==n));
+</pre>
+<pre class="codeoutput">Rang Mc = 3 (controlable: true)
+Rang Mo = 3 (observable: true)
+</pre>
+<h2 id="4">--- Param&eacute;tres de conception ---</h2>
+<pre class="codeinput"> OS = 5; <span class="comment">% D&eacute;passement [%]</span>
+ zeta = 0.8; <span class="comment">% Amortissement</span>
+ Ts = 1.0; <span class="comment">% Temps de stabilisation [s]</span>
+ wn = 4 / (zeta * Ts); <span class="comment">% Fr&eacute;quence naturelle [rad/s]</span>
+ wd = wn * sqrt(1 - zeta^2); <span class="comment">% Fr quence amortie [rad/s]</span>
+ fprintf(<span class="string">'\n=== Param&eacute;tres ===\n'</span>);
+ fprintf(<span class="string">' wn = %.4f rad/s, zeta = %.2f\n'</span>, wn, zeta);
+ fprintf(<span class="string">'D&eacute;passement r&eacute;el: %.2f%%\n'</span>, <span class="keyword">...</span>
+ 100*exp(-pi*zeta/sqrt(1-zeta^2)));
+</pre>
+<pre class="codeoutput">
+=== Param&eacute;tres ===
+ wn = 5.0000 rad/s, zeta = 0.80
+D&eacute;passement r&eacute;el: 1.52%
+</pre>
+<h2 id="5">--- Poles d&eacute;sir&eacute;es (BF) ---</h2>
+<pre class="codeinput"> p1 = -zeta*wn + 1j*wd; <span class="comment">% -4 + 3j</span>
+ p2 = conj(p1); <span class="comment">% -4 - 3j</span>
+ p3 = -zeta*wn; <span class="comment">% -4</span>
+ poles_BF = [p1; p2; p3];
+ fprintf(<span class="string">'\nPoles d&eacute;sir&eacute;s BF : %s\n'</span>, mat2str(poles_BF));
+</pre>
+<pre class="codeoutput">
+Poles d&eacute;sir&eacute;s BF : [-4+3i;-4-3i;-4]
+</pre>
+<h2 id="6">--- Retour d'&eacute;tat par Ackermann ---</h2>
+<pre class="codeinput"> K = acker(A, B, poles_BF);
+ fprintf(<span class="string">'\n=== Gain de retour d &eacute;tat ===\n'</span>);
+ fprintf(<span class="string">'K = [%.6f %.6f %.6f]\n'</span>, K);
+ fprintf(<span class="string">'Poles en BF (v&eacute;rif) : '</span>); disp(eig(A - B*K).');
+</pre>
+<pre class="codeoutput">
+=== Gain de retour d &eacute;tat ===
+K = [0.416667 0.191667 0.025000]
+Poles en BF (v&eacute;rif) :   -4.0000 + 0.0000i  -4.0000 + 3.0000i  -4.0000 - 3.0000i
+
+</pre>
+<h2 id="7">--- Gain de mise &agrave; l'&eacute;chelle E ---</h2>
+<pre class="codeinput"> Acl = A - B*K;
+ E = -1 / (C * inv(Acl) *B);
+ fprintf(<span class="string">'Gain E = %.6f\n'</span>, E);
+</pre>
+<pre class="codeoutput">Gain E = 0.416667
+</pre>
+<h2 id="8">--- Observateur complet ---</h2>
+<pre class="codeinput"> poles_obs = 2 * poles_BF; <span class="comment">% 2x plus rapides: -8 6j , -8</span>
+ L = acker(A', C', poles_obs).';
+ fprintf(<span class="string">'\n=== Gain observateur complet ===\n'</span>);
+ fprintf(<span class="string">'L = [%.4f %.4f %.4f]^T\n'</span>, L);
+ fprintf(<span class="string">'P les obs (v rif) : '</span>);
+ disp(eig(A - L*C).');
+</pre>
+<pre class="codeoutput">
+=== Gain observateur complet ===
+L = [18.0000 115.0000 135.0000]^T
+P les obs (v rif) :   -8.0000 + 6.0000i  -8.0000 - 6.0000i  -8.0000 + 0.0000i
+
+</pre>
+<h2 id="9">--- Observateur d'ordre r&eacute;duit ---</h2>
+<pre class="codeinput"> Abb = A(2:3, 2:3);
+ Aab = A(1, 2:3);
+ Aba = A(2:3, 1);
+ Bb = B(2:3);
+ Ba = B(1);
+
+ poles_red = 2 * [p1; p2]; <span class="comment">% -8 6j</span>
+ Lr = acker(Abb', Aab', poles_red).';
+ fprintf(<span class="string">'\n=== Gain observateur r duit ===\n'</span>);
+ fprintf(<span class="string">'Lr = [%.4f %.4f]^T\n'</span>, Lr);
+ fprintf(<span class="string">'P les obs r duit (v rif) : '</span>);
+ disp(eig(Abb - Lr*Aab).');
+</pre>
+<pre class="codeoutput">
+=== Gain observateur r duit ===
+Lr = [10.0000 45.0000]^T
+P les obs r duit (v rif) :   -8.0000 + 6.0000i  -8.0000 - 6.0000i
+
+</pre>
+<h2 id="10">--- Controle int&eacute;gral (syst&eacute;me augment&eacute; ) ---</h2>
+<pre class="codeinput"> A_aug = [A, zeros(n,1); -C, 0];
+ B_aug = [B; 0];
+ <span class="comment">% 4 p les: p1, p2, p3, p4 = -4</span>
+ poles_aug = [p1; p2; p3; -4];
+ K_aug = acker(A_aug, B_aug, poles_aug);
+ k_sf = K_aug(1:n); <span class="comment">% Gains d'&eacute;tat</span>
+ k_int = K_aug(n+1); <span class="comment">% Gain int&eacute;gral</span>
+ fprintf(<span class="string">'\n=== Controle int&eacute;gral ===\n'</span>);
+ fprintf(<span class="string">'k = [%.6f %.6f %.6f], k_int = %.6f\n'</span>, k_sf, k_int);
+ fprintf(<span class="string">'Poles aug (v&eacute;rif): '</span>);
+ disp(eig(A_aug - B_aug*K_aug).');
+</pre>
+<pre class="codeoutput">
+=== Controle int&eacute;gral ===
+k = [1.366667 0.375000 0.041667], k_int = -1.666667
+Poles aug (v&eacute;rif):   -4.0000 + 3.0000i  -4.0000 - 3.0000i  -4.0000 + 0.0000i  -4.0000 - 0.0000i
+
+</pre>
+<h2 id="11">--- Commande optimale LQR ---</h2>
+<pre class="codeinput"> Q_lqr = C' * eye(1) * C; <span class="comment">% C^T * Q * C avec Q = I</span>
+ R_lqr = 2;
+ [K_opt, P, poles_lqr] = lqr(A, B, Q_lqr, R_lqr);
+ fprintf(<span class="string">'\n=== Commande Optimale LQR ===\n'</span>);
+ fprintf(<span class="string">'K_opt = [%.6f %.6f %.6f]\n'</span>, K_opt);
+ fprintf(<span class="string">'Poles LQR : '</span>); disp(poles_lqr.');
+ fprintf(<span class="string">'Matrice P :\n'</span>); disp(P);
+</pre>
+<pre class="codeoutput">
+=== Commande Optimale LQR ===
+K_opt = [0.707107 0.224416 0.027168]
+Poles LQR :   -3.0257 + 4.1327i  -3.0257 - 4.1327i  -6.4690 + 0.0000i
+
+Matrice P :
+    0.3853    0.0679    0.0059
+    0.0679    0.0175    0.0019
+    0.0059    0.0019    0.0002
+
+</pre>
+<p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2025b</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+%%
+ % DEVOIR 1A - Régulation Industrielle & Controle Avancé
+ %
+ % UM6P - M1 TIUF 2025/2026
+ %
+ % Script 1 : Calcul des gains
+ %
+ % *Préparé par : Youness Tebbaq & KHZAMI Mohammed Reda* 
+ %%
+ clear; clc; close all;
+
+ %% REPLACE_WITH_DASH_DASH- Définition du systéme REPLACE_WITH_DASH_DASH-
+ A = [0 1 0;
+ 0 -1 1;
+ 0 0 -5];
+ B = [0; 0; 240]; 
+ C = [1 0 0];
+ D = 0;
+
+ n = size(A,1);
+ sys_OL = ss(A, B, C, D);
+ fprintf('=== Systéme en boucle ouverte ===\n'); 
+ fprintf('P les BO : '); disp(eig(A).');
+
+ %% REPLACE_WITH_DASH_DASH- Controlabilité et Observabilité REPLACE_WITH_DASH_DASH-
+ Mc = ctrb(A, B);
+ Mo = obsv(A, C);
+ fprintf('Rang Mc = %d (controlable: %s)\n', rank(Mc), mat2str(rank(Mc)==n));
+ fprintf('Rang Mo = %d (observable: %s)\n', rank(Mo), mat2str(rank(Mo)==n));
+
+ %% REPLACE_WITH_DASH_DASH- Paramétres de conception REPLACE_WITH_DASH_DASH-
+ OS = 5; % Dépassement [%]
+ zeta = 0.8; % Amortissement
+ Ts = 1.0; % Temps de stabilisation [s]
+ wn = 4 / (zeta * Ts); % Fréquence naturelle [rad/s] 
+ wd = wn * sqrt(1 - zeta^2); % Fr quence amortie [rad/s]
+ fprintf('\n=== Paramétres ===\n');
+ fprintf(' wn = %.4f rad/s, zeta = %.2f\n', wn, zeta); 
+ fprintf('Dépassement réel: %.2f%%\n', ...
+ 100*exp(-pi*zeta/sqrt(1-zeta^2)));
+%% REPLACE_WITH_DASH_DASH- Poles désirées (BF) REPLACE_WITH_DASH_DASH-
+ p1 = -zeta*wn + 1j*wd; % -4 + 3j
+ p2 = conj(p1); % -4 - 3j
+ p3 = -zeta*wn; % -4
+ poles_BF = [p1; p2; p3];
+ fprintf('\nPoles désirés BF : %s\n', mat2str(poles_BF));
+
+ %% REPLACE_WITH_DASH_DASH- Retour d'état par Ackermann REPLACE_WITH_DASH_DASH-
+ K = acker(A, B, poles_BF);
+ fprintf('\n=== Gain de retour d état ===\n');
+ fprintf('K = [%.6f %.6f %.6f]\n', K);
+ fprintf('Poles en BF (vérif) : '); disp(eig(A - B*K).');
+
+ %% REPLACE_WITH_DASH_DASH- Gain de mise à l'échelle E REPLACE_WITH_DASH_DASH-
+ Acl = A - B*K;
+ E = -1 / (C * inv(Acl) *B);
+ fprintf('Gain E = %.6f\n', E);
+
+ %% REPLACE_WITH_DASH_DASH- Observateur complet REPLACE_WITH_DASH_DASH-
+ poles_obs = 2 * poles_BF; % 2x plus rapides: -8 6j , -8
+ L = acker(A', C', poles_obs).';
+ fprintf('\n=== Gain observateur complet ===\n');
+ fprintf('L = [%.4f %.4f %.4f]^T\n', L);
+ fprintf('P les obs (v rif) : '); 
+ disp(eig(A - L*C).');
+
+ %% REPLACE_WITH_DASH_DASH- Observateur d'ordre réduit REPLACE_WITH_DASH_DASH-
+ Abb = A(2:3, 2:3);
+ Aab = A(1, 2:3);
+ Aba = A(2:3, 1);
+ Bb = B(2:3);
+ Ba = B(1);
+
+ poles_red = 2 * [p1; p2]; % -8 6j
+ Lr = acker(Abb', Aab', poles_red).';
+ fprintf('\n=== Gain observateur r duit ===\n'); 
+ fprintf('Lr = [%.4f %.4f]^T\n', Lr);
+ fprintf('P les obs r duit (v rif) : ');
+ disp(eig(Abb - Lr*Aab).');
+
+ %% REPLACE_WITH_DASH_DASH- Controle intégral (systéme augmenté ) REPLACE_WITH_DASH_DASH-
+ A_aug = [A, zeros(n,1); -C, 0];
+ B_aug = [B; 0];
+ % 4 p les: p1, p2, p3, p4 = -4
+ poles_aug = [p1; p2; p3; -4];
+ K_aug = acker(A_aug, B_aug, poles_aug);
+ k_sf = K_aug(1:n); % Gains d'état
+ k_int = K_aug(n+1); % Gain intégral
+ fprintf('\n=== Controle intégral ===\n');
+ fprintf('k = [%.6f %.6f %.6f], k_int = %.6f\n', k_sf, k_int); 
+ fprintf('Poles aug (vérif): ');
+ disp(eig(A_aug - B_aug*K_aug).');
+
+ %% REPLACE_WITH_DASH_DASH- Commande optimale LQR REPLACE_WITH_DASH_DASH-
+ Q_lqr = C' * eye(1) * C; % C^T * Q * C avec Q = I
+ R_lqr = 2;
+ [K_opt, P, poles_lqr] = lqr(A, B, Q_lqr, R_lqr); 
+ fprintf('\n=== Commande Optimale LQR ===\n');
+ fprintf('K_opt = [%.6f %.6f %.6f]\n', K_opt);
+ fprintf('Poles LQR : '); disp(poles_lqr.'); 
+ fprintf('Matrice P :\n'); disp(P);
+##### SOURCE END #####
+-->
+</body>
+</html>

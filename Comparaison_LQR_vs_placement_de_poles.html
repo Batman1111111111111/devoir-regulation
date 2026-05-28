@@ -1,0 +1,227 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>Comparaison_LQR_vs_placement_de_poles</title>
+<meta name="generator" content="MATLAB 25.2">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2026-05-28">
+<meta name="DC.source" content="Comparaison_LQR_vs_placement_de_poles.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h1></h1>
+<!--introduction-->
+<p>Script 3 : Commande Optimale LQR</p>
+<p>% <b>Pr&eacute;par&eacute; par : Youness Tebbaq &amp; KHZAMI Mohammed Reda</b>
+</p>
+<!--/introduction-->
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1">--- LQR ---</a>
+</li>
+<li>
+<a href="#2">--- Simulation comparative LQR vs Placement ---</a>
+</li>
+</ul>
+</div>
+<h2 id="1">--- LQR ---</h2>
+<pre class="codeinput"> Q_lqr = C' * C; <span class="comment">% C^T*I*C (1,0,0; 0,0,0; 0,0,0)</span>
+ R_lqr = 2;
+ [K_opt, P_sol, poles_opt] = lqr(A, B, Q_lqr, R_lqr);
+
+ fprintf(<span class="string">'=== Commande Optimale LQR ===\n'</span>);
+ fprintf(<span class="string">'K_opt = [%.6f %.6f %.6f]\n'</span>, K_opt);
+ fprintf(<span class="string">'Poles optimaux : %.4f + %.4fj\n'</span>, <span class="keyword">...</span>
+ real(poles_opt), imag(poles_opt));
+</pre>
+<pre class="codeoutput">=== Commande Optimale LQR ===
+K_opt = [0.707107 0.224416 0.027168]
+Poles optimaux : -3.0257 + -3.0257j
+Poles optimaux : -6.4690 + 4.1327j
+Poles optimaux : -4.1327 + 0.0000j
+</pre>
+<h2 id="2">--- Simulation comparative LQR vs Placement ---</h2>
+<pre class="codeinput"> Tfin = 5; dt = 0.001; t = 0:dt:Tfin;
+ r = 2; x0 = [1;0;1]; xh0 = [0;0;0];
+
+ <span class="comment">% E_opt pour le LQR</span>
+ Acl_opt = A - B*K_opt;
+ E_opt = -1/(C*inv(Acl_opt)*B);
+
+ y_pp = zeros(1,length(t)); <span class="comment">% Placement p les</span>
+ y_lqr = zeros(1,length(t)); <span class="comment">% LQR</span>
+
+ x_pp = x0; xh_pp = xh0;
+ x_lq = x0; xh_lq = xh0;
+ <span class="keyword">for</span> i = 1:length(t)
+ u_pp = E*r - K *xh_pp;
+ u_lq = E_opt*r - K_opt*xh_lq;
+
+ y_pp(i) = C*x_pp;
+ y_lqr(i) = C*x_lq;
+
+ dx_pp = A*x_pp + B*u_pp;
+ dx_lq = A*x_lq + B*u_lq;
+ dxh_pp = A*xh_pp + B*u_pp + L*(C*x_pp - C*xh_pp);
+ dxh_lq = A*xh_lq + B*u_lq + L*(C*x_lq - C*xh_lq);
+
+ x_pp = x_pp + dt*dx_pp;
+ x_lq = x_lq + dt*dx_lq;
+ xh_pp = xh_pp + dt*dxh_pp;
+ xh_lq = xh_lq + dt*dxh_lq;
+ <span class="keyword">end</span>
+
+ figure(<span class="string">'Name'</span>,<span class="string">'LQR vs Placement de poles'</span>);
+ subplot(1,2,1);
+ plot(t, y_pp,<span class="string">'b'</span>, t, y_lqr,<span class="string">'r'</span>, t, r*ones(size(t)),<span class="string">'y--'</span>,<span class="string">'LineWidth'</span>,1.5);
+ legend(<span class="string">'Placement poles'</span>,<span class="string">'LQR'</span>,<span class="string">'R&eacute;f&egrave;rence'</span>);
+ xlabel(<span class="string">'Temps (s)'</span>); ylabel(<span class="string">'Sortie y(t)'</span>);
+ title(<span class="string">'R&eacute;ponses : placement vs LQR'</span>); grid <span class="string">on</span>;
+ subplot(1,2,2);
+ <span class="comment">% Calcul de J pour chaque controleur (discr tis )</span>
+ J_pp = sum((y_pp - r).^2)*dt + sum((E*r - K*xh_pp).^2)*dt;
+ J_lqr = sum((y_lqr - r).^2)*dt + sum((E_opt*r - K_opt*xh_lq).^2)*dt;
+ bar([J_pp, J_lqr]);
+ set(gca,<span class="string">'XTickLabel'</span>,{<span class="string">'Placement poles'</span>,<span class="string">'LQR'</span>});
+ ylabel(<span class="string">'Cout J (approx.)'</span>); title(<span class="string">'Comparaison du cout'</span>); grid <span class="string">on</span>;
+</pre>
+<img vspace="5" hspace="5" src="Comparaison_LQR_vs_placement_de_poles_01.png" alt=""> <p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2025b</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+ %% 
+ % Script 3 : Commande Optimale LQR
+ % 
+ % % *Préparé par : Youness Tebbaq & KHZAMI Mohammed Reda* 
+ %% 
+ %% REPLACE_WITH_DASH_DASH- LQR REPLACE_WITH_DASH_DASH-
+ Q_lqr = C' * C; % C^T*I*C (1,0,0; 0,0,0; 0,0,0)
+ R_lqr = 2;
+ [K_opt, P_sol, poles_opt] = lqr(A, B, Q_lqr, R_lqr);
+
+ fprintf('=== Commande Optimale LQR ===\n');
+ fprintf('K_opt = [%.6f %.6f %.6f]\n', K_opt);
+ fprintf('Poles optimaux : %.4f + %.4fj\n', ... 
+ real(poles_opt), imag(poles_opt));
+
+ %% REPLACE_WITH_DASH_DASH- Simulation comparative LQR vs Placement REPLACE_WITH_DASH_DASH-
+ Tfin = 5; dt = 0.001; t = 0:dt:Tfin;
+ r = 2; x0 = [1;0;1]; xh0 = [0;0;0];
+
+ % E_opt pour le LQR
+ Acl_opt = A - B*K_opt;
+ E_opt = -1/(C*inv(Acl_opt)*B);
+
+ y_pp = zeros(1,length(t)); % Placement p les 
+ y_lqr = zeros(1,length(t)); % LQR
+
+ x_pp = x0; xh_pp = xh0; 
+ x_lq = x0; xh_lq = xh0;
+ for i = 1:length(t)
+ u_pp = E*r - K *xh_pp; 
+ u_lq = E_opt*r - K_opt*xh_lq;
+
+ y_pp(i) = C*x_pp; 
+ y_lqr(i) = C*x_lq;
+
+ dx_pp = A*x_pp + B*u_pp;
+ dx_lq = A*x_lq + B*u_lq;
+ dxh_pp = A*xh_pp + B*u_pp + L*(C*x_pp - C*xh_pp);
+ dxh_lq = A*xh_lq + B*u_lq + L*(C*x_lq - C*xh_lq);
+
+ x_pp = x_pp + dt*dx_pp; 
+ x_lq = x_lq + dt*dx_lq; 
+ xh_pp = xh_pp + dt*dxh_pp; 
+ xh_lq = xh_lq + dt*dxh_lq;
+ end
+
+ figure('Name','LQR vs Placement de poles');
+ subplot(1,2,1);
+ plot(t, y_pp,'b', t, y_lqr,'r', t, r*ones(size(t)),'yREPLACE_WITH_DASH_DASH','LineWidth',1.5);
+ legend('Placement poles','LQR','Réfèrence'); 
+ xlabel('Temps (s)'); ylabel('Sortie y(t)');
+ title('Réponses : placement vs LQR'); grid on;
+ subplot(1,2,2);
+ % Calcul de J pour chaque controleur (discr tis )
+ J_pp = sum((y_pp - r).^2)*dt + sum((E*r - K*xh_pp).^2)*dt;
+ J_lqr = sum((y_lqr - r).^2)*dt + sum((E_opt*r - K_opt*xh_lq).^2)*dt;
+ bar([J_pp, J_lqr]);
+ set(gca,'XTickLabel',{'Placement poles','LQR'});
+ ylabel('Cout J (approx.)'); title('Comparaison du cout'); grid on;
+##### SOURCE END #####
+-->
+</body>
+</html>

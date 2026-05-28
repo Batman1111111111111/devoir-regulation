@@ -1,0 +1,432 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>Simulation_reponse_a_un_echelon_amplitude_2</title>
+<meta name="generator" content="MATLAB 25.2">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2026-05-28">
+<meta name="DC.source" content="Simulation_reponse_a_un_echelon_amplitude_2.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h1></h1>
+<!--introduction-->
+<p>Script 2 : Simulation r&eacute;ponse &eacute;chelon (amplitude = 2)</p>
+<p>Comparaison : BO / BF sans obs / BF avec obs complet et r&eacute;duit</p>
+<p>
+<b>Pr&eacute;par&eacute; par : Youness Tebbaq &amp; KHZAMI Mohammed Reda</b>
+</p>
+<!--/introduction-->
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#2">Charger les donn&eacute;es du script 1</a>
+</li>
+<li>
+<a href="#3">--- Simulation boucle ouverte ---</a>
+</li>
+<li>
+<a href="#4">--- BF sans observateur (retour d'&eacute;tat pur) ---</a>
+</li>
+<li>
+<a href="#5">--- BF avec observateur complet + mise l'&eacute;chelle ---</a>
+</li>
+<li>
+<a href="#6">--- BF avec observateur reduit + mise &agrave; l'echelle ---</a>
+</li>
+<li>
+<a href="#7">--- Controle integral avec observateur complet ---</a>
+</li>
+<li>
+<a href="#8">--- Traces des resultats ---</a>
+</li>
+<li>
+<a href="#9">--- Indicateurs de performance ---</a>
+</li>
+</ul>
+</div>
+<pre class="codeinput"> clear; clc; close <span class="string">all</span>;
+</pre>
+<h2 id="2">Charger les donn&eacute;es du script 1</h2>
+<pre class="codeinput"> Script_principal_Calcul_des_gains;
+
+ r = 2; <span class="comment">% Amplitude &eacute;chelon</span>
+ x0 = [1; 0; 1]; <span class="comment">% Conditions initiales</span>
+ xh0 = [0; 0; 0]; <span class="comment">% CI observateur</span>
+ Tfin = 5; <span class="comment">% Dur&eacute;e simulation [s]</span>
+ dt = 0.001; <span class="comment">% Pas d'integration [s]</span>
+ t = 0:dt:Tfin;
+ N = length(t);
+</pre>
+<pre class="codeoutput">=== Syst&eacute;me en boucle ouverte ===
+P les BO :      0    -1    -5
+
+Rang Mc = 3 (controlable: true)
+Rang Mo = 3 (observable: true)
+
+=== Param&eacute;tres ===
+ wn = 5.0000 rad/s, zeta = 0.80
+D&eacute;passement r&eacute;el: 1.52%
+
+Poles d&eacute;sir&eacute;s BF : [-4+3i;-4-3i;-4]
+
+=== Gain de retour d &eacute;tat ===
+K = [0.416667 0.191667 0.025000]
+Poles en BF (v&eacute;rif) :   -4.0000 + 0.0000i  -4.0000 + 3.0000i  -4.0000 - 3.0000i
+
+Gain E = 0.416667
+
+=== Gain observateur complet ===
+L = [18.0000 115.0000 135.0000]^T
+P les obs (v rif) :   -8.0000 + 6.0000i  -8.0000 - 6.0000i  -8.0000 + 0.0000i
+
+
+=== Gain observateur r duit ===
+Lr = [10.0000 45.0000]^T
+P les obs r duit (v rif) :   -8.0000 + 6.0000i  -8.0000 - 6.0000i
+
+
+=== Controle int&eacute;gral ===
+k = [1.366667 0.375000 0.041667], k_int = -1.666667
+Poles aug (v&eacute;rif):   -4.0000 + 3.0000i  -4.0000 - 3.0000i  -4.0000 + 0.0000i  -4.0000 - 0.0000i
+
+
+=== Commande Optimale LQR ===
+K_opt = [0.707107 0.224416 0.027168]
+Poles LQR :   -3.0257 + 4.1327i  -3.0257 - 4.1327i  -6.4690 + 0.0000i
+
+Matrice P :
+    0.3853    0.0679    0.0059
+    0.0679    0.0175    0.0019
+    0.0059    0.0019    0.0002
+
+</pre>
+<h2 id="3">--- Simulation boucle ouverte ---</h2>
+<pre class="codeinput"> y_OL = zeros(1,N);
+ x_ol = x0;
+ <span class="keyword">for</span> i = 1:N
+ u_ol = 0; <span class="comment">% Entr&eacute;e nulle</span>
+ y_OL(i) = C * x_ol;
+ dx = A*x_ol + B*u_ol;
+ x_ol = x_ol + dt*dx;
+ <span class="keyword">end</span>
+</pre>
+<h2 id="4">--- BF sans observateur (retour d'&eacute;tat pur) ---</h2>
+<pre class="codeinput"> y_BF = zeros(1,N); u_BF = zeros(1,N);
+ x_bf = x0;
+ <span class="keyword">for</span> i = 1:N
+ u = E*r - K*x_bf;
+ y_BF(i) = C * x_bf;
+ u_BF(i) = u;
+ dx = A*x_bf + B*u;
+ x_bf = x_bf + dt*dx;
+ <span class="keyword">end</span>
+</pre>
+<h2 id="5">--- BF avec observateur complet + mise l'&eacute;chelle ---</h2>
+<pre class="codeinput"> y_OC = zeros(1,N); u_OC = zeros(1,N);
+ x_s = x0; xh = xh0;
+ <span class="keyword">for</span> i = 1:N
+ y_mes = C * x_s;
+ u = E*r - K*xh;
+ y_OC(i) = y_mes;
+ u_OC(i) = u;
+ dx = A*x_s + B*u;
+ dxh = A*xh + B*u + L*(y_mes - C*xh);
+ x_s = x_s + dt*dx;
+ xh = xh + dt*dxh;
+ <span class="keyword">end</span>
+</pre>
+<h2 id="6">--- BF avec observateur reduit + mise &agrave; l'echelle ---</h2>
+<pre class="codeinput">y_OR = zeros(1,N); u_OR = zeros(1,N);
+x_s = x0;
+xh_b0 = xh0(2:3);
+z_r = xh_b0 - Lr * x0(1);        <span class="comment">% condition initiale correcte</span>
+Ared = Abb - Lr * Aab;           <span class="comment">% matrice d'&eacute;volution de z</span>
+
+<span class="keyword">for</span> i = 1:N
+    xa_mes = C * x_s;                      <span class="comment">% mesure de x1</span>
+    xh_b = z_r + Lr * xa_mes;              <span class="comment">% estimation de [x2; x3]</span>
+    xh_full = [xa_mes; xh_b];              <span class="comment">% &eacute;tat complet estim&eacute;</span>
+    u = E*r - K * xh_full;                 <span class="comment">% loi de commande</span>
+    y_OR(i) = xa_mes;
+    u_OR(i) = u;
+
+    <span class="comment">% Dynamique r&eacute;elle du syst&egrave;me</span>
+    dx = A * x_s + B * u;
+    x_s = x_s + dt * dx;
+
+    <span class="comment">% Dynamique correcte de l'observateur r&eacute;duit</span>
+    dz = Ared * z_r + (Ared * Lr) * xa_mes + Bb * u;
+    z_r = z_r + dt * dz;
+<span class="keyword">end</span>
+</pre>
+<h2 id="7">--- Controle integral avec observateur complet ---</h2>
+<pre class="codeinput"> y_INT = zeros(1,N); u_INT = zeros(1,N);
+ x_s = x0; xh = xh0; xi = 0; <span class="comment">% xi = etat integrateur</span>
+ <span class="keyword">for</span> i = 1:N
+ y_mes = C * x_s;
+ u = -k_sf*xh - k_int*xi;
+ y_INT(i) = y_mes;
+ u_INT(i) = u;
+ dx = A*x_s + B*u;
+ dxh = A*xh + B*u + L*(y_mes - C*xh);
+ dxi = r - y_mes;
+ x_s = x_s + dt*dx;
+ xh = xh + dt*dxh;
+ xi = xi + dt*dxi;
+ <span class="keyword">end</span>
+</pre>
+<h2 id="8">--- Traces des resultats ---</h2>
+<pre class="codeinput"> figure(<span class="string">'Name'</span>,<span class="string">'Reponses a l echelon '</span>,<span class="string">'Position'</span>,[100,100,1200,800]);
+
+ subplot(2,2,1);
+ plot(t, y_OL, <span class="string">'y--'</span>, t, r*ones(1,N), <span class="string">'r:'</span>, <span class="string">'LineWidth'</span>,1.5);
+ xlabel(<span class="string">'Temps (s)'</span>); ylabel(<span class="string">'Sortie y(t)'</span>);
+ title(<span class="string">'Boucle Ouverte'</span>); legend(<span class="string">'y(t)'</span>,<span class="string">'Reference'</span>,<span class="string">'Location'</span>,<span class="string">'best'</span>);
+ grid <span class="string">on</span>;
+
+ subplot(2,2,2);
+ plot(t, y_BF, <span class="string">'b'</span>, t, y_OC, <span class="string">'r'</span>, t, y_OR, <span class="string">'g'</span>, t, r*ones(1,N), <span class="string">'y--'</span>, <span class="string">'LineWidth'</span>,1.5);
+ xlabel(<span class="string">'Temps (s)'</span>); ylabel(<span class="string">'Sortie y(t)'</span>);
+ title(<span class="string">'BF : sans obs / obs complet / obs reduit'</span>);
+legend(<span class="string">'BF sans obs'</span>,<span class="string">'Obs complet'</span>,<span class="string">'Obs reduit'</span>,<span class="string">'Reference'</span>,<span class="string">'Location'</span>,<span class="string">'best'</span>);
+ grid <span class="string">on</span>;
+
+ subplot(2,2,3);
+ plot(t, u_BF, <span class="string">'b'</span>, t, u_OC, <span class="string">'r'</span>, t, u_OR, <span class="string">'g'</span>, <span class="string">'LineWidth'</span>,1.5);
+ xlabel(<span class="string">'Temps (s)'</span>); ylabel(<span class="string">'Commande u(t)'</span>);
+ title(<span class="string">'Signal de commande M thode E'</span>);
+ legend(<span class="string">'BF sans obs'</span>,<span class="string">'Obs complet'</span>,<span class="string">'Obs reduit'</span>,<span class="string">'Location'</span>,<span class="string">'best'</span>);
+ grid <span class="string">on</span>;
+
+ subplot(2,2,4);
+ plot(t, y_INT, <span class="string">'m'</span>, t, y_OC, <span class="string">'r'</span>, t, r*ones(1,N),<span class="string">'y--'</span>,<span class="string">'LineWidth'</span>,1.5);
+ xlabel(<span class="string">'Temps (s)'</span>); ylabel(<span class="string">'Sortie y(t)'</span>);
+ title(<span class="string">'Controle int&eacute;gral vs Mise &agrave; l &eacute;chelle '</span>);
+ legend(<span class="string">'Int&eacute;gral'</span>,<span class="string">'Mise &agrave; l &eacute;chelle '</span>,<span class="string">'R&eacute;f&egrave;rence'</span>,<span class="string">'Location'</span>,<span class="string">'best'</span>);
+ grid <span class="string">on</span>;
+</pre>
+<img vspace="5" hspace="5" src="Simulation_reponse_a_un_echelon_amplitude_2_01.png" alt=""> <h2 id="9">--- Indicateurs de performance ---</h2>
+<pre class="codeinput"> fprintf(<span class="string">'\n=== Indicateurs de performance ===\n'</span>);
+ [y_max, ~] = max(y_OC);
+ OS_mes = (y_max - r)/r * 100;
+ ts_idx = find(abs(y_OC - r) &lt;= 0.02*r, 1, <span class="string">'last'</span>);
+ <span class="keyword">if</span> isempty(ts_idx), Ts_mes = Inf; <span class="keyword">else</span> Ts_mes = t(ts_idx); <span class="keyword">end</span>
+ fprintf(<span class="string">'Obs Complet - OS%%: %.2f%%, Ts: %.3f s\n'</span>, OS_mes, Ts_mes);
+</pre>
+<pre class="codeoutput">
+=== Indicateurs de performance ===
+Obs Complet - OS%: 0.07%, Ts: 5.000 s
+</pre>
+<p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2025b</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+ %%
+ % Script 2 : Simulation réponse échelon (amplitude = 2)
+ %
+ % Comparaison : BO / BF sans obs / BF avec obs complet et réduit
+ %
+ % *Préparé par : Youness Tebbaq & KHZAMI Mohammed Reda* 
+ %% 
+ clear; clc; close all;
+
+ %% Charger les données du script 1
+ Script_principal_Calcul_des_gains;
+
+ r = 2; % Amplitude échelon
+ x0 = [1; 0; 1]; % Conditions initiales
+ xh0 = [0; 0; 0]; % CI observateur
+ Tfin = 5; % Durée simulation [s]
+ dt = 0.001; % Pas d'integration [s]
+ t = 0:dt:Tfin; 
+ N = length(t);
+
+ %% REPLACE_WITH_DASH_DASH- Simulation boucle ouverte REPLACE_WITH_DASH_DASH-
+ y_OL = zeros(1,N);
+ x_ol = x0;
+ for i = 1:N
+ u_ol = 0; % Entrée nulle
+ y_OL(i) = C * x_ol;
+ dx = A*x_ol + B*u_ol; 
+ x_ol = x_ol + dt*dx;
+ end
+
+ %% REPLACE_WITH_DASH_DASH- BF sans observateur (retour d'état pur) REPLACE_WITH_DASH_DASH-
+ y_BF = zeros(1,N); u_BF = zeros(1,N);
+ x_bf = x0;
+ for i = 1:N
+ u = E*r - K*x_bf;
+ y_BF(i) = C * x_bf;
+ u_BF(i) = u;
+ dx = A*x_bf + B*u;
+ x_bf = x_bf + dt*dx;
+ end
+
+ %% REPLACE_WITH_DASH_DASH- BF avec observateur complet + mise l'échelle REPLACE_WITH_DASH_DASH-
+ y_OC = zeros(1,N); u_OC = zeros(1,N);
+ x_s = x0; xh = xh0;
+ for i = 1:N
+ y_mes = C * x_s;
+ u = E*r - K*xh;
+ y_OC(i) = y_mes; 
+ u_OC(i) = u;
+ dx = A*x_s + B*u;
+ dxh = A*xh + B*u + L*(y_mes - C*xh);
+ x_s = x_s + dt*dx; 
+ xh = xh + dt*dxh;
+ end
+
+ %% REPLACE_WITH_DASH_DASH- BF avec observateur reduit + mise à l'echelle REPLACE_WITH_DASH_DASH-
+y_OR = zeros(1,N); u_OR = zeros(1,N);
+x_s = x0;
+xh_b0 = xh0(2:3);
+z_r = xh_b0 - Lr * x0(1);        % condition initiale correcte
+Ared = Abb - Lr * Aab;           % matrice d'évolution de z
+
+for i = 1:N
+    xa_mes = C * x_s;                      % mesure de x1
+    xh_b = z_r + Lr * xa_mes;              % estimation de [x2; x3]
+    xh_full = [xa_mes; xh_b];              % état complet estimé
+    u = E*r - K * xh_full;                 % loi de commande
+    y_OR(i) = xa_mes;
+    u_OR(i) = u;
+    
+    % Dynamique réelle du système
+    dx = A * x_s + B * u;
+    x_s = x_s + dt * dx;
+    
+    % Dynamique correcte de l'observateur réduit
+    dz = Ared * z_r + (Ared * Lr) * xa_mes + Bb * u;
+    z_r = z_r + dt * dz;
+end
+
+ %% REPLACE_WITH_DASH_DASH- Controle integral avec observateur complet REPLACE_WITH_DASH_DASH-
+ y_INT = zeros(1,N); u_INT = zeros(1,N);
+ x_s = x0; xh = xh0; xi = 0; % xi = etat integrateur 
+ for i = 1:N
+ y_mes = C * x_s;
+ u = -k_sf*xh - k_int*xi;
+ y_INT(i) = y_mes; 
+ u_INT(i) = u;
+ dx = A*x_s + B*u;
+ dxh = A*xh + B*u + L*(y_mes - C*xh);
+ dxi = r - y_mes;
+ x_s = x_s + dt*dx; 
+ xh = xh + dt*dxh; 
+ xi = xi + dt*dxi;
+ end
+
+ %% REPLACE_WITH_DASH_DASH- Traces des resultats REPLACE_WITH_DASH_DASH-
+ figure('Name','Reponses a l echelon ','Position',[100,100,1200,800]);
+
+ subplot(2,2,1);
+ plot(t, y_OL, 'yREPLACE_WITH_DASH_DASH', t, r*ones(1,N), 'r:', 'LineWidth',1.5);
+ xlabel('Temps (s)'); ylabel('Sortie y(t)');
+ title('Boucle Ouverte'); legend('y(t)','Reference','Location','best');
+ grid on;
+
+ subplot(2,2,2);
+ plot(t, y_BF, 'b', t, y_OC, 'r', t, y_OR, 'g', t, r*ones(1,N), 'yREPLACE_WITH_DASH_DASH', 'LineWidth',1.5);
+ xlabel('Temps (s)'); ylabel('Sortie y(t)');
+ title('BF : sans obs / obs complet / obs reduit');
+legend('BF sans obs','Obs complet','Obs reduit','Reference','Location','best'); 
+ grid on;
+
+ subplot(2,2,3);
+ plot(t, u_BF, 'b', t, u_OC, 'r', t, u_OR, 'g', 'LineWidth',1.5);
+ xlabel('Temps (s)'); ylabel('Commande u(t)');
+ title('Signal de commande M thode E');
+ legend('BF sans obs','Obs complet','Obs reduit','Location','best'); 
+ grid on;
+
+ subplot(2,2,4);
+ plot(t, y_INT, 'm', t, y_OC, 'r', t, r*ones(1,N),'yREPLACE_WITH_DASH_DASH','LineWidth',1.5);
+ xlabel('Temps (s)'); ylabel('Sortie y(t)');
+ title('Controle intégral vs Mise à l échelle ');
+ legend('Intégral','Mise à l échelle ','Réfèrence','Location','best'); 
+ grid on;
+
+ %% REPLACE_WITH_DASH_DASH- Indicateurs de performance REPLACE_WITH_DASH_DASH-
+ fprintf('\n=== Indicateurs de performance ===\n'); 
+ [y_max, ~] = max(y_OC);
+ OS_mes = (y_max - r)/r * 100;
+ ts_idx = find(abs(y_OC - r) <= 0.02*r, 1, 'last');
+ if isempty(ts_idx), Ts_mes = Inf; else Ts_mes = t(ts_idx); end
+ fprintf('Obs Complet - OS%%: %.2f%%, Ts: %.3f s\n', OS_mes, Ts_mes);
+##### SOURCE END #####
+-->
+</body>
+</html>
